@@ -28,7 +28,7 @@
 <body>
 
 <h1>FamDay 개인정보 처리방침</h1>
-<p class="date">시행일: 2026년 12월 30일 · <a href="privacy-2026-12-30-icloud.html">이전 방침(iCloud 버전)</a></p>
+<p class="date">시행일: 2026년 12월 31일 · 이전 방침: <a href="privacy-2026-12-30-firebase.html">2026년 12월 30일(Firebase, 사진·알림 토큰 전)</a> · <a href="privacy-2026-12-30-icloud.html">iCloud 버전</a></p>
 
 <p>ottocraft(이하 &ldquo;개발자&rdquo;)는 가족이 하나의 달력과 대화방을 함께 쓰는 앱 FamDay(이하 &ldquo;앱&rdquo;)를 만들고 운영합니다.
 이 방침은 앱이 어떤 개인정보를 왜 처리하는지, 어디에 얼마나 보관하는지, 이용자가 어떻게 지울 수 있는지 설명합니다.
@@ -37,7 +37,7 @@ iPhone·iPad 앱과 그 위젯·공유 확장 &ldquo;FamDay에 일정으로&rdqu
 <div class="callout">
   <strong>먼저 알아두실 것</strong><br>
   FamDay는 <strong>Apple 또는 Google 계정으로 로그인</strong>해서 씁니다. 가족의 일정·메시지는 개발자가 쓰는
-  <strong>Google Firebase</strong>의 서울 리전(asia-northeast3) 저장소에 보관되고, 로그인 정보는 Google이 <strong>미국</strong>에서 처리합니다(4번).<br>
+  <strong>Google Firebase</strong>의 서울 리전(asia-northeast3) 저장소에 보관되고, 로그인 정보와 알림 전달용 기기 토큰은 Google이 <strong>미국 등 국외</strong>에서 처리합니다(4번).<br>
   광고·분석·추적 도구를 넣지 않았고, 개인정보를 팔거나 다른 회사에 제공하지 않습니다.
   만 14세 이상만 가입할 수 있습니다. 계정은 앱에서 언제든 지울 수 있습니다(6번).
 </div>
@@ -54,16 +54,14 @@ iPhone·iPad 앱과 그 위젯·공유 확장 &ldquo;FamDay에 일정으로&rdqu
   <tr><td>일정(제목, 날짜·시간, 장소, 메모, 반복, 알림, 중요 표시, 만든 사람·고친 사람의 이름과 계정 식별자, 아이폰 달력에서 가져온 일정의 출처 표시),
     일정 완료 기록(완료한 사람·시각)</td><td>가족 달력</td><td>Cloud Firestore (서울)</td></tr>
   <tr><td>메시지 글, 보낸 사람 이름과 계정 식별자, 보낸 시각</td><td>가족 대화방</td><td>Cloud Firestore (서울)</td></tr>
+  <tr><td>메시지로 보낸 사진(긴 변 1600픽셀로 줄이고 촬영 위치·기종 정보를 지운 JPEG)과 그 크기</td><td>가족 대화방</td><td>Cloud Storage (서울)</td></tr>
+  <tr><td>알림 전달용 기기 토큰(Firebase Cloud Messaging 등록 토큰), 기기 종류(iOS·Android), 등록 시각</td>
+    <td>다른 가족이 일정·메시지를 바꾸면 내 기기를 깨워 새 내용을 받게 함</td><td>Cloud Firestore (서울), 전달은 Firebase Cloud Messaging (국외)</td></tr>
   <tr><td>초대 코드(가족, 만든 사람, 만든·끝나는 시각, 닫힘 여부, 가족 이름)</td><td>가족 초대</td><td>Cloud Firestore (서울)</td></tr>
   <tr><td>문의·신고 메일에 이용자가 적은 내용과 보낸 메일 주소</td><td>문의 답변, 신고 처리</td><td>개발자 메일함</td></tr>
 </table>
-<!-- Blaze 요금제로 사진·푸시를 켜면 추가할 것 (그 전에는 실재하지 않으므로 적지 않는다):
-  - 메시지 사진(긴 변 1600px로 줄이고 촬영 위치·기종 정보 제거) — Cloud Storage (서울)
-  - 기기 알림 토큰(FCM 등록 토큰)과 기기 종류 — Cloud Firestore (서울), Firebase Cloud Messaging(전 세계 Google 데이터센터)
-  - 3번 위탁 표·4번 국외 이전 표에 Firebase Cloud Messaging, 7번 권한 표에 "사진 추가"
--->
 <p>위 정보는 이용자가 앱에 직접 입력하거나 로그인할 때 Apple·Google에서 받아 오는 것이며, 가족 구성원끼리만 볼 수 있습니다
-(로그인 정보와 메일은 가족에게 보이지 않습니다). 저장소의 보안 규칙이 같은 가족 구성원이 아닌 사람의 읽기와 쓰기를 막습니다.
+(로그인 정보, 기기 토큰, 메일은 가족에게 보이지 않습니다). 저장소의 보안 규칙이 같은 가족 구성원이 아닌 사람의 읽기와 쓰기를 막습니다.
 개발자는 서비스 운영과 장애 처리, 신고 처리, 법령상 의무를 지키는 데 필요한 경우에만 저장된 정보에 접근합니다.</p>
 
 <h3>이 기기에만 남는 정보</h3>
@@ -80,7 +78,7 @@ iPhone·iPad 앱과 그 위젯·공유 확장 &ldquo;FamDay에 일정으로&rdqu
     날짜·시간·장소를 읽는 일은 기기 안에서만 합니다. 외부 서비스로 보내지 않습니다.
     확인하고 저장한 일정만 가족 달력에 올라갑니다. 일정을 읽으려고 고르거나 찍은 사진은 저장하거나 보내지 않습니다.</li>
   <li><strong>알림</strong> &mdash; 일정 알림과 오늘 가족 브리핑은 각 기기가 받아 둔 일정으로 직접 예약하는 기기 알림입니다.
-    알림 내용은 서버가 아니라 기기가 만듭니다.</li>
+    알림 내용은 서버가 아니라 기기가 만듭니다. 서버는 &ldquo;새 내용이 있다&rdquo;는 신호(가족 식별자만 담은 데이터 메시지)만 보내 기기를 깨웁니다.</li>
   <li><strong>가족 데이터 내보내기·가져오기</strong>(가족을 만든 사람만) &mdash; 내보내기 파일(.famday)에는 가족 이름, 구성원 이름과 계정 식별자,
     일정과 완료 기록, 메시지, 아직 보내지 못한 변경, 내가 숨긴 메시지 설정이 들어갑니다. 파일은 이 기기에서 만들어지고, 저장할 곳은 이용자가 직접 고릅니다.
     앱이 이 파일을 개발자에게 보내지 않습니다. 가져오기는 이용자가 고른 파일을 읽어 지금 가족 공간에 올립니다.</li>
@@ -90,23 +88,24 @@ iPhone·iPad 앱과 그 위젯·공유 확장 &ldquo;FamDay에 일정으로&rdqu
 <p>개발자는 개인정보를 제3자에게 제공하거나 판매하지 않습니다. 앱을 운영하기 위해 아래와 같이 처리를 맡깁니다.</p>
 <table>
   <tr><th>맡는 곳</th><th>맡기는 일</th></tr>
-  <tr><td>Google LLC (Firebase)</td><td>로그인(Firebase Authentication), 가족 데이터 저장(Cloud Firestore), 초대·계정 삭제 안내 웹 페이지(Firebase Hosting)</td></tr>
+  <tr><td>Google LLC (Firebase)</td><td>로그인(Firebase Authentication), 가족 데이터 저장(Cloud Firestore), 사진 저장(Cloud Storage), 알림 전달(Firebase Cloud Messaging, Apple 기기는 Apple 푸시 알림 서비스를 거침), 알림 신호 보내기·계정 삭제 처리(Cloud Functions), 초대·계정 삭제 안내 웹 페이지(Firebase Hosting)</td></tr>
 </table>
 <p>Apple·Google로 로그인하면 해당 회사가 로그인 사실을 처리합니다. 이는 각 회사의 개인정보 처리방침을 따릅니다.
 법령에 따라 수사기관 등이 정해진 절차로 요구하는 경우에는 그에 따릅니다.</p>
 
 <h2>4. 개인정보의 국외 이전</h2>
-<p>로그인을 처리하는 Firebase Authentication은 미국 데이터센터에서만 운영되어, 로그인 정보가 미국으로 이전됩니다.</p>
+<p>로그인을 처리하는 Firebase Authentication은 미국 데이터센터에서만 운영되어 로그인 정보가 미국으로 이전됩니다.
+알림을 전달하는 Firebase Cloud Messaging은 지역을 고를 수 없는 전 세계 서비스라 기기 토큰이 미국 등 Google 데이터센터가 있는 국가에서 처리될 수 있습니다.</p>
 <table>
   <tr><th>이전받는 자</th><td>Google LLC (연락처: <a href="https://support.google.com/policies/contact/general_privacy_form">Google 개인정보 문의</a>)</td></tr>
-  <tr><th>이전 국가</th><td>미국</td></tr>
-  <tr><th>이전 항목</th><td>1번 표 첫 줄의 로그인 정보</td></tr>
-  <tr><th>시기와 방법</th><td>로그인할 때마다 인터넷(암호화된 연결)으로 전송</td></tr>
-  <tr><th>목적</th><td>로그인과 본인 확인</td></tr>
-  <tr><th>보유 기간</th><td>계정을 지울 때까지</td></tr>
+  <tr><th>이전 국가</th><td>로그인 정보: 미국 / 기기 토큰: 미국 등 Google 데이터센터가 있는 국가</td></tr>
+  <tr><th>이전 항목</th><td>1번 표의 로그인 정보, 알림 전달용 기기 토큰</td></tr>
+  <tr><th>시기와 방법</th><td>로그인할 때, 기기 토큰이 만들어지거나 바뀔 때, 알림 신호를 보낼 때 인터넷(암호화된 연결)으로 전송</td></tr>
+  <tr><th>목적</th><td>로그인과 본인 확인, 기기에 새 내용 알림 신호 전달</td></tr>
+  <tr><th>보유 기간</th><td>계정을 지울 때까지 (기기 토큰은 로그아웃·계정 삭제 때 지우고, 쓸 수 없게 된 토큰은 서버가 지웁니다)</td></tr>
 </table>
 <p>국외 이전을 원하지 않으면 가입하지 않거나 계정을 지울 수 있습니다. 다만 로그인 없이는 앱을 쓸 수 없습니다.
-가족의 일정·메시지·초대는 서울 리전에 저장됩니다.</p>
+가족의 일정·메시지·사진·초대는 서울 리전에 저장됩니다.</p>
 
 <h2>5. 보관 기간과 파기</h2>
 <ul>
@@ -116,7 +115,8 @@ iPhone·iPad 앱과 그 위젯·공유 확장 &ldquo;FamDay에 일정으로&rdqu
     다른 기기가 삭제를 받아 가도록 지웠다는 표시(제목 등 내용 포함)가 가족 공간에 남습니다.</li>
   <li><strong>가족에서 나가기·내보내지기</strong> &mdash; 그 사람은 더 이상 가족 공간을 볼 수 없고, 그 기기에 받아 둔 가족 데이터를 지웁니다.
     그 사람이 썼던 일정과 메시지는 가족 공간에 남습니다.</li>
-  <li><strong>가족 공간 삭제</strong>(가족을 만든 사람) &mdash; 가족 공간의 일정·메시지·초대를 모두 지웁니다. 되돌릴 수 없습니다.</li>
+  <li><strong>가족 공간 삭제</strong>(가족을 만든 사람) &mdash; 가족 공간의 일정·메시지·사진·초대를 모두 지웁니다. 되돌릴 수 없습니다.</li>
+  <li><strong>받아 둔 사진</strong> &mdash; 사진은 화면에 보일 때 한 장씩 받아 기기에 두고, 가족에서 나가면 기기에서도 지웁니다.</li>
   <li>문의·신고 메일은 답변과 처리에 필요한 동안만 보관하고, 끝나면 지웁니다.</li>
   <li>파기는 저장소에서 되살릴 수 없도록 지우는 방식으로 합니다.</li>
 </ul>
@@ -130,7 +130,7 @@ iPhone·iPad 앱과 그 위젯·공유 확장 &ldquo;FamDay에 일정으로&rdqu
 </ul>
 <table>
   <tr><th>계정을 지우면</th><th></th></tr>
-  <tr><td>로그인 정보, 내 구성원 정보(이름·색), 내가 보낸 메시지</td><td>지웁니다</td></tr>
+  <tr><td>로그인 정보, 내 구성원 정보(이름·색), 내가 보낸 메시지와 사진, 기기 토큰</td><td>지웁니다</td></tr>
   <tr><td>내가 만든 일정과 완료 기록</td><td>가족이 함께 쓰는 달력이라 <strong>남습니다</strong>(작성자 이름 포함). 지우려면 계정 삭제 전에 일정을 지워 주세요</td></tr>
   <tr><td>내가 가족을 만든 사람이면</td><td>가족 공간 전체를 지웁니다. 남은 가족도 더는 볼 수 없습니다</td></tr>
 </table>
@@ -140,7 +140,8 @@ iPhone·iPad 앱과 그 위젯·공유 확장 &ldquo;FamDay에 일정으로&rdqu
   <tr><th>권한</th><th>언제</th><th>무엇에 쓰나</th></tr>
   <tr><td>알림</td><td>가족 공간을 만들거나 들어간 뒤 처음 한 번</td><td>일정 알림, 새 메시지·일정 변경 알림, 오늘 가족 브리핑</td></tr>
   <tr><td>캘린더(읽기, iPhone)</td><td>&ldquo;아이폰 달력에서 가져오기&rdquo;를 누를 때만</td><td>고른 달력의 일정을 가족 달력으로 한 번 복사합니다. 가져온 일정은 가족 모두에게 보입니다. 아이폰 달력의 일정을 바꾸거나 지우지 않습니다</td></tr>
-  <tr><td>카메라</td><td>사진을 찍을 때</td><td>안내문을 찍어 일정 만들기 (사진은 저장하거나 보내지 않습니다)</td></tr>
+  <tr><td>카메라</td><td>사진을 찍을 때</td><td>안내문을 찍어 일정 만들기(이 사진은 저장하거나 보내지 않습니다), 가족에게 보낼 사진 찍기</td></tr>
+  <tr><td>사진 추가(iPhone)</td><td>받은 사진을 저장할 때</td><td>가족이 보낸 사진을 사진 앱에 저장</td></tr>
 </table>
 <p>사진을 고를 때는 시스템 사진 선택 화면을 쓰므로 사진 보관함 전체에 접근하지 않습니다. 권한은 기기 설정에서 언제든 끌 수 있습니다.</p>
 
